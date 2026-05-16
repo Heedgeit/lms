@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-lms
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    disk:
+      name: lms-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: DB_PATH
+        value: /data/lms.db
+      - key: GROQ_API_KEY
+        sync: false   # paste your key manually in the Render dashboard
